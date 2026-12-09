@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101412">
+  <meta name="description" content="Prepara le richieste di ricambio con foto e libretto dell’auto e gestisci i tuoi ricambi in vendita.">
+  <title>OfficinaVicina · Ricambi auto</title>
+  <link rel="icon" href="assets/nut.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="account.css">
+  <script defer src="api.js"></script>
+  <script defer src="account.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M6 12h12"/></symbol>
+    <symbol id="history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.4 7.3M3 5.5V11h5.5M12 7v5l3.5 2"/></symbol>
+    <symbol id="sale-tag" viewBox="0 0 24 24"><path d="M3 4a1 1 0 0 1 1-1h7.6a2 2 0 0 1 1.4.6l8 8a1.5 1.5 0 0 1 0 2.1l-7.3 7.3a1.5 1.5 0 0 1-2.1 0l-8-8A2 2 0 0 1 3 11.6Z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
+    <symbol id="user-profile" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.6 20a7.5 7.5 0 0 1 14.8 0"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 0 1 4.9.7c0 1.8-2.5 2.1-2.5 4M12 16.8v.1"/></symbol>
+    <symbol id="camera" viewBox="0 0 24 24"><path d="M3.3 7h3.4l1.5-2.3a1.4 1.4 0 0 1 1.2-.7h5.2a1.4 1.4 0 0 1 1.2.7L17.3 7h3.4a1.3 1.3 0 0 1 1.3 1.3v10.3a1.4 1.4 0 0 1-1.4 1.4H3.4A1.4 1.4 0 0 1 2 18.6V8.3A1.3 1.3 0 0 1 3.3 7Z"/><circle cx="12" cy="13" r="3.7"/><path d="M18.5 10h.2"/></symbol>
+    <symbol id="document" viewBox="0 0 24 24"><path d="M6 2.5h8l5 5v13a1.2 1.2 0 0 1-1.2 1.2H6a1.2 1.2 0 0 1-1.2-1.2V3.7A1.2 1.2 0 0 1 6 2.5Z"/><path d="M13.5 2.7v5.6H19M8.5 12h7M8.5 15.5h7"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V4m-4.5 4.5L12 4l4.5 4.5M4 16v3a1.7 1.7 0 0 0 1.7 1.7h12.6A1.7 1.7 0 0 0 20 19v-3"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4.5 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5.5" y="10.5" width="13" height="10" rx="2"/><path d="M8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5M12 15v2"/></symbol>
+    <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-2.7-3-3.6-3-7.2a6 6 0 1 1 12 0c0 3.6-3 4.5-3 7.2Zm.7 3h4.6M11 22h2"/></symbol>
+    <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#nuova-richiesta" data-nav="new" aria-label="OfficinaVicina, nuova richiesta">
+        <img src="assets/nut.svg" alt="" width="34" height="34">
+        <span>Officina<strong>Vicina</strong></span>
+      </a>
+      <nav class="desktop-nav" aria-label="Menu principale">
+        <button type="button" class="nav-item active" data-nav="new" aria-current="page"><svg class="icon"><use href="#scan"/></svg>Nuova richiesta</button>
+        <button type="button" class="nav-item" data-nav="history"><svg class="icon"><use href="#history"/></svg>Le mie richieste</button>
+        <button type="button" class="nav-item" data-nav="selling"><svg class="icon"><use href="#sale-tag"/></svg>In vendita</button>
+      </nav>
+      <div class="topbar-actions">
+        <button class="help-button" data-help type="button" aria-label="Guida"><svg class="icon"><use href="#help"/></svg><span>Guida</span></button>
+        <button class="nav-item profile-button" data-nav="profile" type="button" aria-label="Profilo"><svg class="icon"><use href="#user-profile"/></svg><span>Profilo</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div data-page="new" id="nuova-richiesta">
+      <section class="hero" aria-labelledby="hero-title">
+        <figure class="hero-art">
+          <img class="hero-product" src="assets/freno-f430.webp" alt="Disco e pinza del freno di una Ferrari F430 Challenge." fetchpriority="high">
+          <figcaption class="part-label">Ferrari F430 Challenge</figcaption>
+        </figure>
+        <div class="hero-copy">
+          <h1 id="hero-title">Trova il tuo<br><em>ricambio.</em></h1>
+          <p>Carica la foto del pezzo<br>e il libretto dell’auto.</p>
+        </div>
+      </section>
+
+      <div class="dashboard">
+        <section class="panel upload-panel" aria-labelledby="upload-title">
+          <div class="section-head">
+            <h2 id="upload-title">Nuova richiesta</h2>
+            <div class="progress-label" aria-live="polite" aria-atomic="true">
+              <span class="meter" data-meter data-count="0" aria-hidden="true"><i></i><i></i></span>
+              <span><span data-progress>0 di 2</span> allegati</span>
+            </div>
+          </div>
+          <div class="upload-grid">
+            <div class="upload-tile part-tile" data-upload="part">
+              <span class="tile-icon"><svg class="icon"><use href="#camera"/></svg></span>
+              <h3>Foto del ricambio</h3>
+              <input hidden type="file" id="part-file" aria-label="Foto del ricambio" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp">
+              <div data-empty class="empty-state">
+                <p class="formats">JPG, PNG o WebP · Max 10 MB</p>
+                <button data-choose class="choose-button" type="button"><svg class="icon"><use href="#upload"/></svg>Carica foto</button>
+              </div>
+              <div data-selected hidden class="selected-file">
+                <img data-thumb hidden alt="Anteprima del ricambio">
+                <span data-filename class="filename"></span><span data-filesize class="filesize"></span>
+                <div class="file-actions"><button data-replace type="button">Sostituisci</button><button data-remove type="button" aria-label="Rimuovi foto"><svg class="icon"><use href="#cross"/></svg></button></div>
+              </div>
+              <p data-error class="file-error" role="alert" hidden></p>
+            </div>
+            <div class="upload-tile doc-tile" data-upload="document">
+              <span class="tile-icon"><svg class="icon"><use href="#document"/></svg></span>
+              <h3>Libretto dell’auto</h3>
+              <input hidden type="file" id="doc-file" aria-label="Libretto dell’auto" accept="image/jpeg,image/png,image/webp,application/pdf,.jpg,.jpeg,.png,.webp,.pdf">
+              <div data-empty class="empty-state">
+                <p class="formats">Foto o PDF · Max 10 MB</p>
+                <button data-choose class="choose-button" type="button"><svg class="icon"><use href="#upload"/></svg>Carica libretto</button>
+              </div>
+              <div data-selected hidden class="selected-file">
+                <img data-thumb hidden alt="Anteprima del libretto">
+                <span data-file-icon class="doc-preview" aria-hidden="true"><svg class="icon"><use href="#document"/></svg></span>
+                <span data-filename class="filename"></span><span data-filesize class="filesize"></span>
+                <div class="file-actions"><button data-replace type="button">Sostituisci</button><button data-remove type="button" aria-label="Rimuovi libretto"><svg class="icon"><use href="#cross"/></svg></button></div>
+              </div>
+              <p data-error class="file-error" role="alert" hidden></p>
+            </div>
+          </div>
+          <div class="action-row">
+            <span class="privacy"><svg class="icon"><use href="#lock"/></svg>I file restano sul tuo dispositivo.</span>
+            <button type="button" class="primary-button" data-review disabled>Continua<svg class="icon"><use href="#arrow"/></svg></button>
+          </div>
+        </section>
+        <aside class="side-column">
+          <section class="panel recent-panel" aria-labelledby="recent-title">
+            <div class="section-head"><h2 id="recent-title">Richieste recenti</h2><button class="text-link" type="button" data-nav="history">Vedi tutte<svg class="icon"><use href="#arrow"/></svg></button></div>
+            <div class="request-list" data-recent-list></div>
+          </section>
+          <div class="tip">
+            <span class="tip-icon"><svg class="icon"><use href="#bulb"/></svg></span>
+            <div><h3>Consiglio per lo scatto</h3><p>Se il pezzo ha un codice stampato, fai in modo che sia leggibile nella foto.</p></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <section data-page="history" class="history-page" hidden aria-labelledby="history-title">
+      <div class="history-head"><h1 id="history-title">Le mie richieste</h1><button type="button" class="primary-button" data-nav="new"><svg class="icon"><use href="#scan"/></svg>Nuova richiesta</button></div>
+      <div class="panel history-panel request-list" data-history-list></div>
+    </section>
+    <section data-page="profile" id="profilo" hidden aria-label="Il mio profilo"></section>
+    <section data-page="selling" id="in-vendita" hidden aria-label="I miei annunci"></section>
+    <footer class="photo-credits"><a href="crediti-foto.html" target="_blank" rel="noopener" aria-label="Crediti fotografici, apre una nuova scheda">Crediti fotografici</a></footer>
+  </main>
+  <nav class="bottom-nav" aria-label="Navigazione mobile">
+    <button class="nav-item active" type="button" data-nav="new" aria-label="Nuova richiesta" aria-current="page"><svg class="icon"><use href="#scan"/></svg>Nuova</button>
+    <button class="nav-item" type="button" data-nav="history" aria-label="Le mie richieste"><svg class="icon"><use href="#history"/></svg>Richieste</button>
+    <button class="nav-item" type="button" data-nav="selling"><svg class="icon"><use href="#sale-tag"/></svg>In vendita</button>
+    <button class="nav-item" type="button" data-nav="profile"><svg class="icon"><use href="#user-profile"/></svg>Profilo</button>
+  </nav>
+</body>
+</html>
