@@ -6,7 +6,7 @@
   const labels = { part: "Foto del ricambio", document: "Libretto di circolazione" };
   const files = { part: null, document: null };
   const api = window.officinaApi;
-  const pages = { new: "#nuova-richiesta", history: "#richieste", profile: "#profilo", selling: "#in-vendita" };
+  const pages = { new: "#nuova-richiesta", history: "#richieste", board: "#bacheca", profile: "#profilo", selling: "#in-vendita" };
   const draftChanges = { part: 0, document: 0 };
   const shortDate = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "short" });
   const fullDate = new Intl.DateTimeFormat("it-IT", { day: "numeric", month: "long", year: "numeric" });
@@ -318,14 +318,15 @@
   }
 
   function hashPage() {
+    if (location.hash.startsWith(pages.board + "/")) return "board";
     return Object.keys(pages).find(page => pages[page] === location.hash) || "new";
   }
 
   function navigate(page) {
     const hash = pages[page];
     if (!hash) return;
-    if (location.hash !== hash) location.hash = hash;
-    showPage(page, true);
+    if (location.hash === hash) showPage(page, true);
+    else location.hash = hash;
   }
 
   function action(label, className, handler) {
@@ -517,12 +518,12 @@
     all("[data-review]").forEach(button => button.addEventListener("click", showReview));
     all("[data-help]").forEach(button => button.addEventListener("click", showHelp));
     all("[data-nav]").forEach(button => button.addEventListener("click", event => {
+      if (button.tagName === "A" && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
       event.preventDefault();
       navigate(button.dataset.nav);
     }));
     window.addEventListener("hashchange", () => {
-      const page = hashPage();
-      if (page !== currentPage) showPage(page, true);
+      showPage(hashPage(), true);
     });
     restoreDraft();
     showPage(hashPage());

@@ -11,6 +11,37 @@
     { kind: "headlight", title: "Faro anteriore", vehicle: "Fiat 500 classica", photo: "assets/faro-fiat-500.webp", price: 85, condition: "Usato", description: "Faro rotondo con cornice cromata per Fiat 500 classica. Vetro integro." },
     { kind: "engine", title: "Motore bialbero", vehicle: "Alfa Romeo Giulia Sprint Speciale", photo: "assets/motore-giulia-ss.webp", price: 3400, condition: "Usato", description: "Motore bialbero per Giulia Sprint Speciale, con carburatori. Ritiro in officina." },
   ];
+  const marketSellers = [
+    { id: "seller-lucia", displayName: "Lucia Bernardi", city: "Bologna", bio: "Restauro auto italiane d’epoca. Conservo le finiture originali e i ricambi avanzati dai miei lavori." },
+    { id: "seller-paolo", displayName: "Paolo Moretti", city: "Modena", bio: "Mi occupo di meccanica sportiva e di motori bialbero. Puoi vedere i miei ricambi di persona a Modena." },
+  ];
+  const marketListings = [
+    {
+      id: "market-cerchio-giulia", sellerId: "seller-paolo", title: "Cerchio in lega",
+      vehicle: "Alfa Romeo Giulia Quadrifoglio", price: 280, condition: "Usato", photo: "assets/cerchio-giulia.webp",
+      description: "Cerchio singolo per Giulia Quadrifoglio. Il prezzo riguarda il cerchio senza pneumatico. Disponibile per il ritiro a Modena.",
+    },
+    {
+      id: "market-volante-500", sellerId: "seller-lucia", title: "Volante",
+      vehicle: "Fiat 500 (312)", price: 90, condition: "Usato", photo: "assets/volante-fiat-500.webp",
+      description: "Volante per Fiat 500 serie 312, con normali tracce d’uso sull’impugnatura. Ritiro a Bologna.",
+    },
+    {
+      id: "market-cornice-500", sellerId: "seller-lucia", title: "Cornice cromata del faro",
+      vehicle: "Fiat 500 classica", price: 32, condition: "Usato", photo: "assets/faro-fiat-500.webp",
+      description: "Cornice per il proiettore anteriore rotondo. La cromatura presenta piccoli segni del tempo. Il prezzo è per la sola cornice.",
+    },
+    {
+      id: "market-pinza-f430", sellerId: "seller-paolo", title: "Pinza freno",
+      vehicle: "Ferrari F430 Challenge", price: 460, condition: "Usato", photo: "assets/freno-f430.webp",
+      description: "Pinza usata con scritta Ferrari, fotografata montata sul disco. L’annuncio riguarda la sola pinza. Disponibile per il ritiro a Modena.",
+    },
+    {
+      id: "market-coperchio-giulia", sellerId: "seller-paolo", title: "Coperchio punterie",
+      vehicle: "Alfa Romeo Giulia Sprint Speciale", price: 165, condition: "Usato", photo: "assets/motore-giulia-ss.webp",
+      description: "Coperchio in alluminio del motore bialbero. La foto mostra il pezzo nel vano motore. Ritiro in officina su appuntamento.",
+    },
+  ];
   let connection;
 
   function seed(db) {
@@ -148,7 +179,20 @@
     });
   }
 
+  async function listMarketListings(sellerId) {
+    const records = sellerId === undefined ? marketListings : marketListings.filter(item => item.sellerId === sellerId);
+    return records.map(item => ({ ...item }));
+  }
+
+  async function getMarketRecord(records, id) {
+    const record = records.find(item => item.id === id);
+    return record ? { ...record } : null;
+  }
+
   window.officinaApi = Object.freeze({
+    listMarketListings,
+    getMarketListing: id => getMarketRecord(marketListings, id),
+    getMarketSeller: id => getMarketRecord(marketSellers, id),
     getProfile: () => read("profiles", profileKey),
     updateProfile,
     listListings: async () => (await read("listings")).sort((a, b) => b.createdAt - a.createdAt),

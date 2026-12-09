@@ -4,19 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#101412">
-  <meta name="description" content="Prepara le richieste di ricambio con foto e libretto dell’auto e gestisci i tuoi ricambi in vendita.">
+  <meta name="description" content="Sfoglia i ricambi in vendita, consulta i profili dei venditori e gestisci richieste e annunci per la tua auto.">
   <title>OfficinaVicina · Ricambi auto</title>
   <link rel="icon" href="assets/nut.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="account.css">
+  <link rel="stylesheet" href="bacheca.css">
   <script defer src="api.js"></script>
   <script defer src="account.js"></script>
+  <script defer src="bacheca.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <symbol id="scan" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M6 12h12"/></symbol>
     <symbol id="history" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2.4 7.3M3 5.5V11h5.5M12 7v5l3.5 2"/></symbol>
+    <symbol id="storefront" viewBox="0 0 24 24"><path d="m3 9 2-5h14l2 5M3 9v1a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V9H3ZM5 13v7h14v-7M10 20v-5h4v5"/></symbol>
     <symbol id="sale-tag" viewBox="0 0 24 24"><path d="M3 4a1 1 0 0 1 1-1h7.6a2 2 0 0 1 1.4.6l8 8a1.5 1.5 0 0 1 0 2.1l-7.3 7.3a1.5 1.5 0 0 1-2.1 0l-8-8A2 2 0 0 1 3 11.6Z"/><circle cx="7.5" cy="7.5" r="1.2"/></symbol>
     <symbol id="user-profile" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.6 20a7.5 7.5 0 0 1 14.8 0"/></symbol>
     <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 0 1 4.9.7c0 1.8-2.5 2.1-2.5 4M12 16.8v.1"/></symbol>
@@ -37,7 +40,8 @@
       <nav class="desktop-nav" aria-label="Menu principale">
         <button type="button" class="nav-item active" data-nav="new" aria-current="page"><svg class="icon"><use href="#scan"/></svg>Nuova richiesta</button>
         <button type="button" class="nav-item" data-nav="history"><svg class="icon"><use href="#history"/></svg>Le mie richieste</button>
-        <button type="button" class="nav-item" data-nav="selling"><svg class="icon"><use href="#sale-tag"/></svg>In vendita</button>
+        <a class="nav-item" href="#bacheca" data-nav="board"><svg class="icon"><use href="#storefront"/></svg>Bacheca</a>
+        <button type="button" class="nav-item" data-nav="selling"><svg class="icon"><use href="#sale-tag"/></svg>I miei annunci</button>
       </nav>
       <div class="topbar-actions">
         <button class="help-button" data-help type="button" aria-label="Guida"><svg class="icon"><use href="#help"/></svg><span>Guida</span></button>
@@ -124,12 +128,14 @@
     </section>
     <section data-page="profile" id="profilo" hidden aria-label="Il mio profilo"></section>
     <section data-page="selling" id="in-vendita" hidden aria-label="I miei annunci"></section>
+    <section data-page="board" id="bacheca" hidden aria-label="Bacheca ricambi"></section>
     <footer class="photo-credits"><a href="crediti-foto.html" target="_blank" rel="noopener" aria-label="Crediti fotografici, apre una nuova scheda">Crediti fotografici</a></footer>
   </main>
   <nav class="bottom-nav" aria-label="Navigazione mobile">
     <button class="nav-item active" type="button" data-nav="new" aria-label="Nuova richiesta" aria-current="page"><svg class="icon"><use href="#scan"/></svg>Nuova</button>
     <button class="nav-item" type="button" data-nav="history" aria-label="Le mie richieste"><svg class="icon"><use href="#history"/></svg>Richieste</button>
-    <button class="nav-item" type="button" data-nav="selling"><svg class="icon"><use href="#sale-tag"/></svg>In vendita</button>
+    <a class="nav-item" href="#bacheca" data-nav="board"><svg class="icon"><use href="#storefront"/></svg>Bacheca</a>
+    <button class="nav-item" type="button" data-nav="selling"><svg class="icon"><use href="#sale-tag"/></svg>Miei annunci</button>
     <button class="nav-item" type="button" data-nav="profile"><svg class="icon"><use href="#user-profile"/></svg>Profilo</button>
   </nav>
 </body>
